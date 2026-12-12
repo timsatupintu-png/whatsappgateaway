@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-server
+auth_info
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.playwright-cli
+.aistudio
+*.log
+npm-debug.log*

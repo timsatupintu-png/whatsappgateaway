@@ -1,0 +1,6 @@
+{
+  "name": "WA Gateway API",
+  "description": "Backend service custom WhatsApp Gateway API dengan Node.js, TypeScript, Baileys, Supabase, dan Gemini API, siap deploy ke VPS via Docker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

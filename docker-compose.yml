@@ -1,0 +1,29 @@
+services:
+  wa-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wa-gateway-api:latest
+    container_name: wa-gateway-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3000}
+      WA_AUTH_DIR: /app/auth_info
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      - ./auth_info:/app/auth_info
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:${PORT:-3000}/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
