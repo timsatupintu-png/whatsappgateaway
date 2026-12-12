@@ -3,8 +3,11 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
+ENV NODE_ENV=development
+ENV PATH="/app/node_modules/.bin:${PATH}"
+
 COPY package.json package-lock.json* ./
-RUN npm ci --include=dev || npm install --legacy-peer-deps --no-audit --no-fund
+RUN if [ -f package-lock.json ]; then npm ci --include=dev --legacy-peer-deps --no-audit --no-fund; else npm install --include=dev --legacy-peer-deps --no-audit --no-fund; fi
 
 COPY tsconfig.server.json ./
 COPY src/ ./src/
@@ -25,7 +28,7 @@ RUN apk add --no-cache ca-certificates tzdata \
   && adduser -S nodejs -G nodejs
 
 COPY package.json package-lock.json* ./
-RUN npm ci --omit=dev || npm install --omit=dev --legacy-peer-deps --no-audit --no-fund
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev --legacy-peer-deps --no-audit --no-fund; else npm install --omit=dev --legacy-peer-deps --no-audit --no-fund; fi
 
 COPY --from=builder /app/dist-server ./dist-server
 
